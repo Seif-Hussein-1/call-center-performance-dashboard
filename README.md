@@ -18,3 +18,17 @@ Pages: Overview, Agent Performance (8 agents), and Department & Customer Satisfa
 Tools: Power BI, Power Query, and DAX
 
 A practice project built on public data.
+
+Open `call center.pbip` in Power BI Desktop. Before refreshing, point the `Call-Center-Dataset` query's `Source` step to your local copy of `data/Call-Center-Dataset.csv`.
+
+## Agent Performance
+
+![Agent Performance dashboard page](screenshots/agent-performance.jpg)
+
+Compare eight agents on total and answered calls, answer speed, answer and resolution rates, average talk time, and customer satisfaction. The top-agent card gives a quick reference, while the table and charts make it easy to compare where agents differ.
+
+## Department & Customer Satisfaction
+
+![Department and Customer Satisfaction dashboard page](screenshots/department-csat.jpg)
+
+Compare call volume, answer and resolution rates, and average satisfaction across departments. The charts show the distribution of customer ratings and how average satisfaction varies by hour, department, and month.
