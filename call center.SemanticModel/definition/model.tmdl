@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Call-Center-Dataset"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table Call-Center-Dataset
+ref table DateTableTemplate_2ec0996f-b50b-4b8e-951a-c21d10199c07
+ref table LocalDateTable_7f2666b8-473e-40ef-a0b0-b957f2bf532f
+ref table LocalDateTable_2fcb9411-8911-4b84-b209-797afff60d95
+ref table Calendar
+ref table _site_measures
+
+ref cultureInfo en-US
+

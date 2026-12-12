@@ -1,0 +1,13 @@
+{
+  "name": "Call Center Performance Dashboard (3 Pages - Top Navigation)",
+  "dataColors": [
+    "#2DD4BF",
+    "#38BDF8",
+    "#FBBF24",
+    "#FB7185",
+    "#A78BFA"
+  ],
+  "background": "#17212C",
+  "foreground": "#E8F0F6",
+  "tableAccent": "#2DD4BF"
+}

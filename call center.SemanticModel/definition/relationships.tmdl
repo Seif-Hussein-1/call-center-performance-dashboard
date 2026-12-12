@@ -1,0 +1,14 @@
+relationship 2f5e3ae4-02bc-42a8-ae1f-dee41764dd8f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Call-Center-Dataset.Date
+	toColumn: LocalDateTable_7f2666b8-473e-40ef-a0b0-b957f2bf532f.Date
+
+relationship 808ff2d0-5ecc-4dfc-9032-ca797d0abb6c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Call-Center-Dataset.'Call Date'
+	toColumn: LocalDateTable_2fcb9411-8911-4b84-b209-797afff60d95.Date
+
+relationship Calls_Calendar
+	fromColumn: Call-Center-Dataset.'Call Date'
+	toColumn: Calendar.Date
+

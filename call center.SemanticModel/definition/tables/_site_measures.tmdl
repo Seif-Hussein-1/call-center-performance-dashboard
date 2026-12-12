@@ -1,0 +1,102 @@
+table _site_measures
+	lineageTag: 866c4697-949b-41bb-b720-2e49de98aaff
+
+	measure 'Total Calls' = ```
+			COUNTROWS('Call-Center-Dataset')
+			
+			```
+		formatString: 0
+		lineageTag: af084360-cab0-456d-bd13-63b2b267d6d4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Answered Calls' = ```
+			CALCULATE([Total Calls], 'Call-Center-Dataset'[Answered (Y/N)] = "Y")
+			
+			```
+		lineageTag: dc00b822-d4d3-4d5a-912f-a0789f096ad1
+
+	measure 'Unanswered Calls' = ```
+			CALCULATE([Total Calls], 'Call-Center-Dataset'[Answered (Y/N)] = "N")
+			
+			```
+		lineageTag: de19d516-70cf-4f23-8f22-2ff3af5866d5
+
+	measure 'Answer Rate %' = ```
+			DIVIDE([Answered Calls], [Total Calls])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e81728cd-e910-48f6-9015-def86a041761
+
+	measure 'Resolved Calls' = ```
+			CALCULATE([Total Calls], 'Call-Center-Dataset'[Resolved] = "Y")
+			
+			```
+		lineageTag: e2b4ba37-4869-4ced-bd31-17d94a6dad7f
+
+	measure 'Resolution Rate %' = ```
+			DIVIDE([Resolved Calls], [Answered Calls])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 18a136e4-4a59-4e53-b4e2-eb9b1db8c6cb
+
+	measure 'Avg Answer Speed Sec' = ```
+			AVERAGE('Call-Center-Dataset'[Speed of Answer])
+			
+			```
+		lineageTag: 3387191a-bd9d-49db-a2aa-5cd502df4f83
+
+	measure 'Avg Talk Seconds' = ```
+			AVERAGE('Call-Center-Dataset'[Talk Seconds])
+			
+			```
+		lineageTag: 3838170f-cb0c-4dbc-b65e-82f59136e0bc
+
+	measure 'Avg Talk Time' = ```
+			VAR s = ROUND([Avg Talk Seconds], 0) RETURN IF(ISBLANK([Avg Talk Seconds]), BLANK(), FORMAT(INT(s / 60), "0") & ":" & FORMAT(MOD(s, 60), "00"))
+			
+			```
+		lineageTag: cf24fd9a-cc55-4d87-974f-dc2141ea1bee
+
+	measure 'Avg Satisfaction' = ```
+			AVERAGE('Call-Center-Dataset'[Satisfaction rating])
+			
+			```
+		formatString: 0.00
+		lineageTag: d647dd91-77ed-4cfc-b2e6-625d82b51fd8
+
+	measure 'Satisfied Calls %' = ```
+			DIVIDE(CALCULATE(COUNT('Call-Center-Dataset'[Satisfaction rating]), 'Call-Center-Dataset'[Satisfaction rating] >= 4), COUNT('Call-Center-Dataset'[Satisfaction rating]))
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5c6c4243-4310-4bee-adfa-275251b30c8c
+
+	measure 'Calls per Agent' = ```
+			DIVIDE([Total Calls], DISTINCTCOUNT('Call-Center-Dataset'[Agent]))
+			
+			```
+		lineageTag: 128aaa4b-d546-48eb-a938-ba65ad22a52c
+
+	measure 'Top Agent' = ```
+			MAXX(TOPN(1, ALLSELECTED('Call-Center-Dataset'[Agent]), [Resolved Calls], DESC), 'Call-Center-Dataset'[Agent])
+			
+			```
+		lineageTag: 0d0a7b9e-8e94-46ec-b516-6436c96f274c
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 24243dec-4bf1-4ea5-b358-e6f771e081eb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _site_measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+

@@ -1,0 +1,144 @@
+table Call-Center-Dataset
+	lineageTag: ec968ea7-b83f-4df7-9e84-aaf5b06f7b4e
+
+	column 'Call Id'
+		dataType: string
+		lineageTag: 0ea97bb8-c365-4b30-93cb-0c513dd82605
+		summarizeBy: none
+		sourceColumn: Call Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 050c4b25-d0f4-4465-ad16-bd8f33f54471
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 2f5e3ae4-02bc-42a8-ae1f-dee41764dd8f
+			defaultHierarchy: LocalDateTable_7f2666b8-473e-40ef-a0b0-b957f2bf532f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agent
+		dataType: string
+		lineageTag: 76c866b8-2c89-4186-ab69-c8ca5557b467
+		summarizeBy: none
+		sourceColumn: Agent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: c290982b-12f6-458f-a592-d53df4015bf5
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Answered (Y/N)'
+		dataType: string
+		lineageTag: 4f558bdd-b6d7-4db1-963a-bcd82b6bbe25
+		summarizeBy: none
+		sourceColumn: Answered (Y/N)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resolved
+		dataType: string
+		lineageTag: fcbcc527-9e05-4808-944c-d696534cde53
+		summarizeBy: none
+		sourceColumn: Resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Speed of Answer'
+		dataType: int64
+		formatString: 0
+		lineageTag: edf0e90a-f323-4b81-b4d3-8f4b9125e283
+		summarizeBy: none
+		sourceColumn: Speed of Answer
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgTalkDuration
+		dataType: string
+		lineageTag: ace819be-b191-4aef-87e6-b83ec22dfa3e
+		summarizeBy: none
+		sourceColumn: AvgTalkDuration
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Satisfaction rating'
+		dataType: int64
+		formatString: 0
+		lineageTag: 88a39c96-8107-401b-9f73-169812116d39
+		summarizeBy: none
+		sourceColumn: Satisfaction rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Call Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0027d324-294a-42b1-a525-6102bb8b01e9
+		summarizeBy: none
+		sourceColumn: Call Date
+
+		variation Variation
+			isDefault
+			relationship: 808ff2d0-5ecc-4dfc-9032-ca797d0abb6c
+			defaultHierarchy: LocalDateTable_2fcb9411-8911-4b84-b209-797afff60d95.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 3ac15ec1-c7e8-4031-8ff8-cb75cf51f3cf
+		summarizeBy: none
+		sourceColumn: Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d845c6b-af2a-4a09-87a7-59b301439854
+		summarizeBy: none
+		sourceColumn: Hour
+
+	column 'Talk Seconds'
+		dataType: int64
+		formatString: 0
+		lineageTag: ee4723c5-4935-444c-9239-8ca0eb0fe113
+		summarizeBy: none
+		sourceColumn: Talk Seconds
+
+	partition Call-Center-Dataset = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("E:\call center\Call-Center-Dataset.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Promoted Headers", {{"Date", type datetime}}, "en-GB"),
+				    #"Inserted Date" = Table.AddColumn(#"Changed Type with Locale", "Date.1", each DateTime.Date([Date]), type date),
+				    #"Inserted Time" = Table.AddColumn(#"Inserted Date", "Time", each DateTime.Time([Date]), type time),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Time",{{"Date.1", "Call Date"}}),
+				    #"Typed Numbers" = Table.TransformColumnTypes(#"Renamed Columns", {{"Speed of Answer", Int64.Type}, {"Satisfaction rating", Int64.Type}}),
+				    #"Added Hour" = Table.AddColumn(#"Typed Numbers", "Hour", each Time.Hour([Time]), Int64.Type),
+				    #"Added Talk Seconds" = Table.AddColumn(#"Added Hour", "Talk Seconds", each if [AvgTalkDuration] = null or [AvgTalkDuration] = "" then null else Duration.TotalSeconds(Duration.FromText([AvgTalkDuration])), Int64.Type)
+				in
+				    #"Added Talk Seconds"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
